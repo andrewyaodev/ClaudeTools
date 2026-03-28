@@ -1,0 +1,23 @@
+================================================================================
+POWER BI AGENT PLATFORM — IMPLEMENTATION LOG
+================================================================================
+Started: 2026-03-26
+
+[2026-03-26] STEP 01 COMPLETE: Contracts package created. 5 schemas, 10 examples, validation script passes.
+[2026-03-26] STEP 02 COMPLETE: 3 sample PBIP projects created (simple-sales, broken-fields, missing-resources).
+[2026-03-26] STEP 03 COMPLETE: .NET 6 solution created. 11 src projects, 2 test projects. Build: 0 errors. Health endpoint: OK. 3 tests pass.
+[2026-03-26] STEP 04 COMPLETE: ProjectScanner implemented. 4 tests pass. Scans simple-sales correctly.
+[2026-03-26] STEP 05 COMPLETE: SessionManager implemented. Locking, backup, rollback working. 5 tests pass.
+[2026-03-26] STEP 06 COMPLETE: TMDL engine implemented. Parser, CreateMeasure, DescribeModel working. 5 tests pass.
+[2026-03-26] STEP 07 COMPLETE: PBIR engine implemented. DescribeReport, GeneratePage with dashboard layout. 4 tests pass.
+[2026-03-26] STEP 08 COMPLETE: Validation orchestrator implemented. Schema + semantic layers. 4 tests pass.
+[2026-03-26] STEP 09 COMPLETE: MCP server with 7 tools. stdio transport working. Runtime HTTP API endpoints added.
+[2026-03-26] STEP 10 COMPLETE: Claude Code plugin created. 3 skills, 1 hook, install script ready.
+[2026-03-26] STEP 11 COMPLETE: Audit logger implemented. Session and step events logged. 4 tests pass.
+[2026-03-26] STEP 12 COMPLETE: Config system implemented. Layered resolution, feature flags. 3 tests pass.
+[2026-03-26] STEP 13 COMPLETE: Error catalog with 24 error codes. All exceptions standardized.
+[2026-03-26] STEP 14 COMPLETE: E2E integration test passes. Full chain: open -> describe -> create measure -> validate -> audit -> close.
+[2026-03-26] STEP 15 COMPLETE: Final polish done. Build: 0 errors, 0 warnings. All 41 tests pass. Documentation complete.
+[2026-03-28] COPILOT PLUGIN v1: Initial plugin created (11 files).
+[2026-03-28] COPILOT PLUGIN v2: Addressed 6 review findings. Removed orphaned copilot-extension.json, advisory hook. Added VS Code tasks.json. Added -TargetDir param to installers.
+[2026-03-28] COPILOT PLUGIN v3: Fixed MCP config to correct Copilot CLI format. Added .copilot/mcp-config.json (root key: mcpServers, not servers). Installers now write both repo-level (.copilot/mcp-config.json) and user-level (~/.copilot/mcp-config.json). README documents /mcp show, /mcp add, /mcp edit commands, config precedence, and correct format differences between Copilot CLI vs VS Code. Final: 11 files, 4 JSON files valid, 7/7 tools match, build 0 errors, 55 tests pass.

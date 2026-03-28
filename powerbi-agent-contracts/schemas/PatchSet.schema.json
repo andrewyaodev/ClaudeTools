@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://powerbi-agent/schemas/PatchSet.schema.json",
+  "title": "PatchSet",
+  "description": "A set of file-level patches produced by an engine step.",
+  "type": "object",
+  "required": ["patchSetId", "taskId", "planStepId", "targetFiles", "generatedBy"],
+  "properties": {
+    "patchSetId": { "type": "string" },
+    "taskId": { "type": "string" },
+    "planStepId": { "type": "string" },
+    "targetFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relativePath", "action", "contentAfter"],
+        "properties": {
+          "relativePath": { "type": "string" },
+          "action": {
+            "type": "string",
+            "enum": ["create", "modify", "delete"]
+          },
+          "contentBefore": { "type": "string" },
+          "contentAfter": { "type": "string" },
+          "diff": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "generatedBy": {
+      "type": "string",
+      "enum": ["pbir-engine", "tmdl-engine", "template-engine", "manual"]
+    },
+    "reversible": { "type": "boolean" },
+    "targetFormatVersion": { "type": "string" },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

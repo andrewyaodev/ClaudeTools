@@ -1,0 +1,25 @@
+{
+  "taskId": "task-20260326-001",
+  "intent": "Create a YoY Growth measure on the Sales table",
+  "targetProject": "./SalesAnalytics",
+  "steps": [
+    {
+      "id": "step-1",
+      "type": "tmdl.createMeasure",
+      "inputs": {
+        "tableName": "Sales",
+        "measureName": "YoY Growth",
+        "expression": "DIVIDE([Total Revenue] - CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Date[Date])), CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Date[Date])))",
+        "formatString": "0.00%"
+      },
+      "preconditions": ["table.Sales.exists", "measure.TotalRevenue.exists"],
+      "postconditions": ["measure.YoYGrowth.exists"]
+    }
+  ],
+  "rollbackPlan": ["Delete measure YoY Growth from Sales.tmdl"],
+  "validationProfile": "standard",
+  "constraints": {
+    "workspace": "Development",
+    "riskMode": "confirmed-write"
+  }
+}

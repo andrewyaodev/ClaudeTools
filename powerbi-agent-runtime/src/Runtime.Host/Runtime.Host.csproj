@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PowerBIAgent.Runtime.Host</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Runtime.Core\Runtime.Core.csproj" />
+    <ProjectReference Include="..\Runtime.ProjectModel\Runtime.ProjectModel.csproj" />
+    <ProjectReference Include="..\Runtime.PBIR\Runtime.PBIR.csproj" />
+    <ProjectReference Include="..\Runtime.TMDL\Runtime.TMDL.csproj" />
+    <ProjectReference Include="..\Runtime.Validation\Runtime.Validation.csproj" />
+    <ProjectReference Include="..\Runtime.ExternalTools\Runtime.ExternalTools.csproj" />
+    <ProjectReference Include="..\Runtime.Desktop\Runtime.Desktop.csproj" />
+    <ProjectReference Include="..\Runtime.Publish\Runtime.Publish.csproj" />
+    <ProjectReference Include="..\Runtime.Audit\Runtime.Audit.csproj" />
+    <ProjectReference Include="..\Runtime.Config\Runtime.Config.csproj" />
+  </ItemGroup>
+</Project>

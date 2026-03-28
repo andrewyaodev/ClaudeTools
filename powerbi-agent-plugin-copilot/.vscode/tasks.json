@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pbi-agent: Start Runtime Host",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/powerbi-agent-runtime/src/Runtime.Host/Runtime.Host.csproj",
+        "--urls",
+        "http://localhost:5100"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "echo": true
+      }
+    },
+    {
+      "label": "pbi-agent: Validate on Save",
+      "type": "shell",
+      "command": "curl",
+      "args": [
+        "-s",
+        "-X", "POST",
+        "-H", "Content-Type: application/json",
+        "-d", "{\"profile\":\"quick\"}",
+        "http://localhost:5100/api/validate/run"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

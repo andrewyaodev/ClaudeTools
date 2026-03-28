@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "profile": "strict",
+  "issues": [
+    {
+      "ruleId": "PBI-VALD-002",
+      "severity": "error",
+      "message": "Visual references non-existent field 'Sales.NonExistent'",
+      "file": "SalesAnalytics.Report/definition/pages/page-001/visuals/visual-001.json",
+      "line": 5,
+      "autoFixAvailable": false
+    },
+    {
+      "ruleId": "PBI-VALD-005",
+      "severity": "warning",
+      "message": "Theme file references missing image resource 'logo.png'",
+      "file": "SalesAnalytics.Report/StaticResources/SharedResources/BaseThemes/theme.json",
+      "line": 12,
+      "autoFixAvailable": false
+    }
+  ],
+  "screenshots": [
+    {
+      "pageName": "Overview",
+      "filePath": ".agent/screenshots/overview.png",
+      "diffFromBaseline": 0.15
+    }
+  ]
+}

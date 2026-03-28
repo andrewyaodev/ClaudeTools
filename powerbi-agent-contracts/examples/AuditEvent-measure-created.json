@@ -1,0 +1,16 @@
+{
+  "eventId": "550e8400-e29b-41d4-a716-446655440001",
+  "timestamp": "2026-03-26T09:05:00Z",
+  "actor": "agent",
+  "action": "tmdl.createMeasure",
+  "target": "Sales.YoY Growth",
+  "outcome": "success",
+  "sessionId": "sess-20260326-001",
+  "taskId": "task-20260326-001",
+  "riskLevel": "medium",
+  "durationMs": 340,
+  "details": {
+    "tableName": "Sales",
+    "measureName": "YoY Growth"
+  }
+}

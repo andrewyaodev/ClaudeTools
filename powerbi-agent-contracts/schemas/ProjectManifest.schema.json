@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://powerbi-agent/schemas/ProjectManifest.schema.json",
+  "title": "ProjectManifest",
+  "description": "Describes the structure and capabilities of a scanned PBIP project.",
+  "type": "object",
+  "required": ["projectRoot", "pbipFile"],
+  "properties": {
+    "projectRoot": { "type": "string" },
+    "pbipFile": { "type": "string" },
+    "report": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "format": {
+          "type": "string",
+          "enum": ["PBIR", "LEGACY"]
+        },
+        "definitionFile": { "type": "string" },
+        "pagesDir": { "type": "string" },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "path": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "bookmarksDir": { "type": "string" },
+        "themePath": { "type": "string" },
+        "schemaVersion": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "format": {
+          "type": "string",
+          "enum": ["TMDL", "BIM"]
+        },
+        "definitionFile": { "type": "string" },
+        "tablesDir": { "type": "string" },
+        "tables": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "table": { "type": "string" },
+              "expression": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "schemaVersion": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "featureFlags": {
+      "type": "object",
+      "properties": {
+        "pbirEnabled": { "type": "boolean" },
+        "tmdlEnabled": { "type": "boolean" },
+        "desktopFallbackEnabled": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

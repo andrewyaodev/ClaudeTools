@@ -1,0 +1,33 @@
+{
+  "projectRoot": "./broken-fields",
+  "pbipFile": "SalesAnalytics.pbip",
+  "report": {
+    "path": "SalesAnalytics.Report",
+    "format": "PBIR",
+    "definitionFile": "definition.pbir",
+    "pagesDir": "definition/pages",
+    "pages": [
+      { "id": "page-001", "name": "Overview", "path": "definition/pages/page-001" }
+    ],
+    "bookmarksDir": "definition/bookmarks",
+    "themePath": "StaticResources/SharedResources/BaseThemes/theme.json",
+    "schemaVersion": "4.0"
+  },
+  "model": {
+    "path": "SalesAnalytics.SemanticModel",
+    "format": "TMDL",
+    "definitionFile": "definition/model.tmdl",
+    "tablesDir": "definition/tables",
+    "tables": ["Sales", "Date", "Product"],
+    "measures": [
+      { "name": "Total Revenue", "table": "Sales", "expression": "SUM(Sales[Revenue])" }
+    ],
+    "schemaVersion": "1.0"
+  },
+  "featureFlags": {
+    "pbirEnabled": true,
+    "tmdlEnabled": true,
+    "desktopFallbackEnabled": false
+  },
+  "warnings": ["Visual 'visual-001' references non-existent field 'Sales.NonExistent'"]
+}

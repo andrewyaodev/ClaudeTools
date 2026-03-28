@@ -1,0 +1,25 @@
+{
+  "taskId": "task-20260326-002",
+  "intent": "Generate an overview dashboard page with KPI cards and a bar chart",
+  "targetProject": "./SalesAnalytics",
+  "steps": [
+    {
+      "id": "step-1",
+      "type": "pbir.generatePage",
+      "inputs": {
+        "pageName": "Executive Summary",
+        "layout": "dashboard",
+        "visuals": [
+          { "type": "card", "field": "Sales.Total Revenue", "title": "Revenue" },
+          { "type": "card", "field": "Sales.Total Orders", "title": "Orders" },
+          { "type": "clusteredBarChart", "category": "Product.Category", "value": "Sales.Total Revenue", "title": "Revenue by Category" },
+          { "type": "lineChart", "axis": "Date.Month", "value": "Sales.Total Revenue", "title": "Revenue Trend" }
+        ]
+      },
+      "preconditions": ["project.open"],
+      "postconditions": ["page.ExecutiveSummary.exists"]
+    }
+  ],
+  "rollbackPlan": ["Delete page directory for Executive Summary"],
+  "validationProfile": "standard"
+}

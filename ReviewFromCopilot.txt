@@ -1,0 +1,217 @@
+Power BI Agent Platform - Review of `powerbi-agent-plugin-copilot`
+
+Scope
+This review focuses on the newly added `powerbi-agent-plugin-copilot` package and evaluates whether it is correctly integrated with the existing MCP server and runtime architecture.
+
+Files reviewed
+- `powerbi-agent-plugin-copilot\copilot-extension.json`
+- `powerbi-agent-plugin-copilot\README.md`
+- `powerbi-agent-plugin-copilot\install.ps1`
+- `powerbi-agent-plugin-copilot\install.sh`
+- `powerbi-agent-plugin-copilot\.vscode\mcp.json`
+- `powerbi-agent-plugin-copilot\.vscode\settings.json`
+- `powerbi-agent-plugin-copilot\.github\copilot-instructions.md`
+- `powerbi-agent-plugin-copilot\prompts\build-report.md`
+- `powerbi-agent-plugin-copilot\prompts\refactor-model.md`
+- `powerbi-agent-plugin-copilot\prompts\audit-report.md`
+- `powerbi-agent-plugin-copilot\hooks\post-write-validation.sh`
+- `powerbi-agent-mcp\src\McpServer\McpJsonRpcServer.cs`
+- `powerbi-agent-mcp\README.md`
+- `powerbi-agent-plugin-claude\plugin.json`
+
+High-level conclusion
+The Copilot plugin is directionally good and mostly aligned with the architecture:
+- it points to the shared MCP server
+- it exposes the same 7 tools
+- it includes useful prompt files and Copilot instructions
+- it follows the intended model of Copilot/Claude as thin adapters over the same backend
+
+However, the package is not fully coherent yet. The main problems are not in the MCP server itself, but in packaging and integration consistency:
+- one manifest appears unused
+- the hook is not actually installed or wired
+- the installer behavior is more rigid than the documentation/comments suggest
+- the README overstates what applies to `gh copilot` CLI versus VS Code Copilot
+
+What is good
+
+1. Correct backend choice
+- The package uses the shared MCP server rather than introducing a second backend.
+- `.vscode/mcp.json` points to:
+  - `dotnet run --project ../powerbi-agent-mcp/src/McpServer/McpServer.csproj`
+- This is consistent with the existing MCP server design and with the Claude plugin.
+
+2. Tool alignment is correct
+- The package references the same 7 MCP tools exposed by `McpJsonRpcServer.cs`:
+  - `pbi.project.open`
+  - `pbi.project.scan`
+  - `pbi.model.describe`
+  - `pbi.model.apply_tmdl`
+  - `pbi.report.describe`
+  - `pbi.report.generate_page`
+  - `pbi.validate.run`
+- This is a strong sign that the plugin is built on the intended architecture rather than duplicating behavior.
+
+3. Prompt files are useful and consistent with the runtime workflow
+- The three prompt files are present and meaningful:
+  - `build-report.md`
+  - `refactor-model.md`
+  - `audit-report.md`
+- They correctly guide the user toward:
+  - opening a session first
+  - describing the model before making changes
+  - validating after changes
+
+4. Copilot instruction file is directionally sound
+- `.github/copilot-instructions.md` describes the expected workflow and error-code families well.
+- It reinforces the intended session-based and validation-first pattern.
+
+Detected issues
+
+1. `copilot-extension.json` appears to be orphaned / unused
+Severity: Medium
+
+Evidence:
+- The package includes `powerbi-agent-plugin-copilot\copilot-extension.json`.
+- Neither `install.ps1` nor `install.sh` copies or references this file.
+- The actual install flow writes:
+  - `.vscode/mcp.json`
+  - `.vscode/settings.json`
+  - `.github/copilot-instructions.md`
+  - `.github/prompts/*`
+
+Why this matters:
+- The package currently has two competing configuration stories:
+  1. `copilot-extension.json`
+  2. workspace-based `.vscode` + `.github` files
+- From source inspection, only the second one is actually used by the installers.
+
+Impact:
+- This makes the package harder to understand and maintain.
+- It is unclear whether `copilot-extension.json` is meant to be:
+  - future-facing metadata,
+  - documentation only,
+  - or an actual install artifact.
+
+Recommendation:
+- Either remove `copilot-extension.json`, or make it part of the real installation and document exactly how it is consumed.
+
+2. The hook exists but is not installed or wired
+Severity: Medium
+
+Evidence:
+- `hooks\post-write-validation.sh` exists.
+- README describes it as part of the package and compares it to the Claude hook.
+- But neither installer copies the `hooks` folder anywhere.
+- Neither installer configures VS Code tasks, file watchers, or any mechanism to invoke the hook.
+
+Why this matters:
+- The README presents post-write validation as a package capability.
+- In practice, the hook is currently just a standalone script in the repo.
+
+Impact:
+- Users may assume validation runs automatically after edits, but that does not currently happen.
+
+Recommendation:
+- Either:
+  - install and wire the hook properly, or
+  - clearly document it as a manual/example script rather than an installed feature.
+
+3. Installer behavior is more rigid than comments/documentation suggest
+Severity: Low to Medium
+
+Evidence:
+- `install.ps1` comment says:
+  - “If run from the repo root, install into the repo itself; otherwise prompt.”
+- Actual behavior:
+  - it always sets `targetDir = repoRoot`
+  - it never prompts for a different target workspace
+
+Why this matters:
+- The current behavior is acceptable for repo-local setup, but the comment and README imply a more general installer.
+
+Impact:
+- If a user expects to install this plugin into another workspace, the current script does not support that.
+
+Recommendation:
+- Either implement target selection/prompting, or simplify the comments/docs to say the installer targets the current repository workspace only.
+
+4. README overstates `gh copilot` CLI integration
+Severity: Medium
+
+Evidence:
+- README states the plugin supports both:
+  - VS Code Copilot Chat
+  - `gh copilot` CLI
+- The package installs VS Code workspace config:
+  - `.vscode/mcp.json`
+  - `.vscode/settings.json`
+- It also installs `.github/copilot-instructions.md`, which is meaningful for Copilot-in-repo experiences but is not the same thing as CLI configuration.
+
+Important nuance:
+- Workspace MCP config is relevant to Copilot integrations.
+- But the package as implemented is primarily a VS Code/workspace integration package.
+- The CLI-specific story is not equally concrete in the install flow.
+
+Impact:
+- The README may cause users to think the same installed artifacts fully configure `gh copilot` behavior in the same way they configure VS Code Copilot.
+
+Recommendation:
+- Narrow the README wording, or add explicit CLI setup guidance if separate configuration is required.
+
+5. `copilot-extension.json` and installed workspace config are redundant
+Severity: Low
+
+Evidence:
+- `copilot-extension.json` declares:
+  - MCP server
+  - prompts
+  - tools
+- But the working setup already has:
+  - `.vscode/mcp.json`
+  - `.github/prompts/*`
+  - `.github/copilot-instructions.md`
+
+Impact:
+- Duplication increases the chance of drift.
+- If tool names or prompt files change later, there are now multiple sources that need to stay in sync.
+
+Recommendation:
+- Choose one primary source of truth for Copilot packaging metadata.
+
+6. Hook behavior is advisory, not actual validation execution
+Severity: Low
+
+Evidence:
+- `hooks\post-write-validation.sh` checks runtime health, then prints:
+  - “Use: @workspace run pbi.validate.run with profile quick”
+- It does not itself execute MCP validation.
+
+Impact:
+- Even if it were wired up, it currently acts more like a reminder than an automatic validation hook.
+
+Recommendation:
+- Rename or re-document it as a helper script unless true automatic validation is implemented.
+
+What I did not find as a problem
+- The MCP server path in `.vscode/mcp.json` is reasonable for a repo-local workspace setup.
+- The Copilot prompt files are present and not missing.
+- The tool names listed in the plugin are consistent with the actual MCP server implementation.
+- The package does not appear to invent unsupported backend APIs.
+
+Overall judgment
+This is a solid first Copilot plugin package, but it is not fully polished yet.
+
+Current status:
+- Backend integration: good
+- Prompt/instruction quality: good
+- Packaging clarity: mixed
+- Installer/runtime coherence: partially complete
+
+Most important fixes
+1. Decide whether `copilot-extension.json` is real or remove it.
+2. Either install and wire the hook, or stop presenting it as an installed feature.
+3. Clarify whether the installer is repo-local only or add target workspace support.
+4. Tighten the README so VS Code Copilot support and `gh copilot` CLI support are described precisely.
+
+Final verdict
+The Copilot plugin is promising and largely aligned with the architecture, but I would call it partially complete rather than fully integrated.

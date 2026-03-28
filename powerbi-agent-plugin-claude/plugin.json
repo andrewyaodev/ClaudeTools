@@ -1,0 +1,14 @@
+{
+  "name": "powerbi-agent",
+  "version": "0.1.0",
+  "description": "Power BI Agent — build and modify reports via natural language",
+  "mcpServers": {
+    "pbi-agent": {
+      "command": "dotnet",
+      "args": ["run", "--project", "../powerbi-agent-mcp/src/McpServer/McpServer.csproj"],
+      "env": {
+        "PBI_RUNTIME_URL": "http://localhost:5100"
+      }
+    }
+  }
+}

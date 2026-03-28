@@ -1,0 +1,25 @@
+{
+  "patchSetId": "ps-002",
+  "taskId": "task-20260326-002",
+  "planStepId": "step-1",
+  "targetFiles": [
+    {
+      "relativePath": "SalesAnalytics.Report/definition/pages/page-abc123/page.json",
+      "action": "create",
+      "contentBefore": "",
+      "contentAfter": "{\"name\":\"Executive Summary\",\"displayOption\":\"fitToPage\",\"width\":1280,\"height\":720}",
+      "diff": ""
+    },
+    {
+      "relativePath": "SalesAnalytics.Report/definition/pages/page-abc123/visuals/visual-001.json",
+      "action": "create",
+      "contentBefore": "",
+      "contentAfter": "{\"type\":\"card\",\"position\":{\"x\":20,\"y\":20,\"width\":300,\"height\":100},\"title\":\"Revenue\"}",
+      "diff": ""
+    }
+  ],
+  "generatedBy": "pbir-engine",
+  "reversible": true,
+  "targetFormatVersion": "4.0",
+  "timestamp": "2026-03-26T10:05:00Z"
+}

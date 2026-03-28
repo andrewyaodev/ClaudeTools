@@ -1,0 +1,48 @@
+table Date
+	lineageTag: tbl-date-001
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: col-date-001
+		sourceColumn: Date
+		summarizeBy: none
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: col-year-001
+		sourceColumn: Year
+		summarizeBy: none
+
+	column Month
+		dataType: string
+		lineageTag: col-month-001
+		sourceColumn: Month
+		summarizeBy: none
+
+	column Quarter
+		dataType: string
+		lineageTag: col-quarter-001
+		sourceColumn: Quarter
+		summarizeBy: none
+
+	partition Date = m
+		mode: import
+		source =
+			let
+				Source = #table(
+					type table [Date = datetime, Year = Int64.Type, Month = text, Quarter = text],
+					{
+						{#datetime(2024, 1, 1, 0, 0, 0), 2024, "January", "Q1"},
+						{#datetime(2024, 2, 1, 0, 0, 0), 2024, "February", "Q1"},
+						{#datetime(2024, 3, 1, 0, 0, 0), 2024, "March", "Q1"},
+						{#datetime(2024, 4, 1, 0, 0, 0), 2024, "April", "Q2"},
+						{#datetime(2024, 5, 1, 0, 0, 0), 2024, "May", "Q2"},
+						{#datetime(2024, 6, 1, 0, 0, 0), 2024, "June", "Q2"},
+						{#datetime(2024, 7, 1, 0, 0, 0), 2024, "July", "Q3"},
+						{#datetime(2024, 8, 1, 0, 0, 0), 2024, "August", "Q3"}
+					}
+				)
+			in
+				Source

@@ -1,0 +1,18 @@
+{
+  "name": "Corporate Blue",
+  "dataColors": [
+    "#0078D4",
+    "#005A9E",
+    "#003F72",
+    "#50E6FF",
+    "#00BCF2",
+    "#009BD5"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#0078D4",
+  "backgroundImage": {
+    "url": "SharedResources/Images/logo.png",
+    "transparency": 50
+  }
+}

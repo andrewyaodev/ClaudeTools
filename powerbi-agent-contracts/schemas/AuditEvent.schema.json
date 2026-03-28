@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://powerbi-agent/schemas/AuditEvent.schema.json",
+  "title": "AuditEvent",
+  "description": "A single audit event recording an action taken by the Power BI Agent.",
+  "type": "object",
+  "required": ["eventId", "timestamp", "actor", "action", "target", "outcome"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string",
+      "enum": ["user", "agent", "system", "hook"]
+    },
+    "action": { "type": "string" },
+    "target": { "type": "string" },
+    "outcome": {
+      "type": "string",
+      "enum": ["success", "failure", "rolled_back", "blocked", "skipped"]
+    },
+    "sessionId": { "type": "string" },
+    "taskId": { "type": "string" },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "errorCode": { "type": "string" },
+    "durationMs": { "type": "integer" },
+    "details": { "type": "object" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+  "eventId": "550e8400-e29b-41d4-a716-446655440000",
+  "timestamp": "2026-03-26T09:00:00Z",
+  "actor": "user",
+  "action": "session.create",
+  "target": "./SalesAnalytics",
+  "outcome": "success",
+  "sessionId": "sess-20260326-001",
+  "riskLevel": "low",
+  "durationMs": 120,
+  "details": {
+    "projectFormat": "PBIR",
+    "modelFormat": "TMDL"
+  }
+}

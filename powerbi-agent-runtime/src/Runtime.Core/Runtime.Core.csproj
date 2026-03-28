@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PowerBIAgent.Runtime.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Runtime.ProjectModel\Runtime.ProjectModel.csproj" />
+    <ProjectReference Include="..\Runtime.Config\Runtime.Config.csproj" />
+    <ProjectReference Include="..\Runtime.Audit\Runtime.Audit.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pbi-agent": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": ["run", "--project", "../powerbi-agent-mcp/src/McpServer/McpServer.csproj"],
+      "env": {
+        "PBI_RUNTIME_URL": "http://localhost:5100"
+      },
+      "tools": "*"
+    }
+  }
+}

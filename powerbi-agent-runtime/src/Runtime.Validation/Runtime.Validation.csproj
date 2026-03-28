@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PowerBIAgent.Runtime.Validation</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Runtime.Core\Runtime.Core.csproj" />
+    <ProjectReference Include="..\Runtime.PBIR\Runtime.PBIR.csproj" />
+    <ProjectReference Include="..\Runtime.TMDL\Runtime.TMDL.csproj" />
+    <ProjectReference Include="..\Runtime.ExternalTools\Runtime.ExternalTools.csproj" />
+  </ItemGroup>
+</Project>

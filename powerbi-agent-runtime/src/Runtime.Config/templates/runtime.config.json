@@ -1,0 +1,10 @@
+{
+  "sessionTimeoutMinutes": 30,
+  "featureFlags": {
+    "pbirEnabled": true,
+    "tmdlEnabled": true,
+    "desktopFallbackEnabled": false,
+    "autoValidateOnWrite": true,
+    "screenshotDiffEnabled": false
+  }
+}

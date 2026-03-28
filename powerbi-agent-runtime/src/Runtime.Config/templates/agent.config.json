@@ -1,0 +1,7 @@
+{
+  "pbirEnabled": true,
+  "tmdlEnabled": true,
+  "desktopFallbackEnabled": false,
+  "autoValidateOnWrite": true,
+  "screenshotDiffEnabled": false
+}

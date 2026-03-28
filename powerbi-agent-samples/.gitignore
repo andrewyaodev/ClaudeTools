@@ -1,0 +1,2 @@
+# Exclude agent runtime artifacts from sample projects
+**/.agent/

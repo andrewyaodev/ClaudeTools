@@ -1,0 +1,18 @@
+{
+  "patchSetId": "ps-001",
+  "taskId": "task-20260326-001",
+  "planStepId": "step-1",
+  "targetFiles": [
+    {
+      "relativePath": "SalesAnalytics.SemanticModel/definition/tables/Sales.tmdl",
+      "action": "modify",
+      "contentBefore": "\tmeasure 'Total Revenue' = SUM(Sales[Revenue])\n",
+      "contentAfter": "\tmeasure 'Total Revenue' = SUM(Sales[Revenue])\n\n\tmeasure 'YoY Growth' =\n\t\tDIVIDE(\n\t\t\t[Total Revenue] - CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Date[Date])),\n\t\t\tCALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Date[Date]))\n\t\t)\n\t\tformatString: \"0.00%\"\n\t\tlineageTag: msr-a1b2c3d4\n",
+      "diff": "@@ +10,8 @@\n+\tmeasure 'YoY Growth' = ..."
+    }
+  ],
+  "generatedBy": "tmdl-engine",
+  "reversible": true,
+  "targetFormatVersion": "1.0",
+  "timestamp": "2026-03-26T10:00:00Z"
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://powerbi-agent/schemas/ValidationResult.schema.json",
+  "title": "ValidationResult",
+  "description": "Result of running the Validation Orchestrator against a project or patch set.",
+  "type": "object",
+  "required": ["passed", "profile", "issues"],
+  "properties": {
+    "passed": { "type": "boolean" },
+    "profile": {
+      "type": "string",
+      "enum": ["quick", "standard", "strict", "publish-ready"]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ruleId", "severity", "message", "file"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["error", "warning", "info"]
+          },
+          "message": { "type": "string" },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "autoFixAvailable": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pageName": { "type": "string" },
+          "filePath": { "type": "string" },
+          "diffFromBaseline": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
