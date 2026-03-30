@@ -179,6 +179,15 @@ public class McpJsonRpcServer
             try
             {
                 var request = JsonSerializer.Deserialize<JsonElement>(line);
+
+                // JSON-RPC 2.0: notifications (no "id") must not receive a response
+                bool isNotification = !request.TryGetProperty("id", out _);
+                if (isNotification)
+                {
+                    // Silently accept notifications (e.g. notifications/initialized)
+                    continue;
+                }
+
                 var response = await HandleRequestAsync(request);
                 var responseJson = JsonSerializer.Serialize(response);
                 Console.WriteLine(responseJson);
