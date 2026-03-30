@@ -5,7 +5,7 @@ Started: 2026-03-26
 
 [2026-03-26] STEP 01 COMPLETE: Contracts package created. 5 schemas, 10 examples, validation script passes.
 [2026-03-26] STEP 02 COMPLETE: 3 sample PBIP projects created (simple-sales, broken-fields, missing-resources).
-[2026-03-26] STEP 03 COMPLETE: .NET 6 solution created. 11 src projects, 2 test projects. Build: 0 errors. Health endpoint: OK. 3 tests pass.
+[2026-03-26] STEP 03 COMPLETE: .NET 8 solution created. 11 src projects, 2 test projects. Build: 0 errors. Health endpoint: OK. 3 tests pass.
 [2026-03-26] STEP 04 COMPLETE: ProjectScanner implemented. 4 tests pass. Scans simple-sales correctly.
 [2026-03-26] STEP 05 COMPLETE: SessionManager implemented. Locking, backup, rollback working. 5 tests pass.
 [2026-03-26] STEP 06 COMPLETE: TMDL engine implemented. Parser, CreateMeasure, DescribeModel working. 5 tests pass.

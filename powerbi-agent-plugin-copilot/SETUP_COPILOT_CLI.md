@@ -4,7 +4,7 @@ This guide walks you through registering the Power BI Agent MCP server in GitHub
 
 ## Prerequisites
 
-- [.NET 6 SDK](https://dotnet.microsoft.com/download) or later
+- [.NET 8 SDK](https://dotnet.microsoft.com/download) or later
 - [GitHub CLI](https://cli.github.com/) with Copilot extension:
   ```bash
   gh extension install github/gh-copilot
@@ -205,7 +205,7 @@ These commands work inside a Copilot CLI session:
 
 ### MCP server fails to start
 
-- Ensure .NET 6 SDK is installed: `dotnet --version`
+- Ensure .NET 8 SDK is installed: `dotnet --version`
 - Try building manually: `dotnet build powerbi-agent-mcp/src/McpServer/McpServer.csproj`
 - Check for process locks: if build fails with "file is locked", kill stale McpServer processes
 

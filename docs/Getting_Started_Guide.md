@@ -29,7 +29,7 @@ A step-by-step guide to install, configure, and use the Power BI Agent Platform 
 | Claude Code CLI | latest | `claude --version` |
 | PowerShell (Windows) | 5.1+ | `$PSVersionTable.PSVersion` |
 
-> **Note**: .NET 8 is recommended. The solution is compatible with .NET 6.0+.
+> **Note**: .NET 8 SDK is required.
 
 ### Optional
 

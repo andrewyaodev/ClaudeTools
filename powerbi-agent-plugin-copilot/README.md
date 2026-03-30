@@ -29,7 +29,7 @@ Both connect to the same MCP server and Runtime Host backend.
 
 ## Prerequisites
 
-- .NET 6 SDK or later
+- .NET 8 SDK or later
 - GitHub Copilot license
 - For CLI: `gh` CLI with Copilot extension (`gh extension install github/gh-copilot`)
 - For VS Code: GitHub Copilot Chat extension

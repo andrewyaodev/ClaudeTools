@@ -9,7 +9,7 @@ public class ProjectScannerTests
 
     private static string GetSamplesPath(string sample)
     {
-        // Navigate from bin/Debug/net6.0 up to repo root
+        // Navigate from bin/Debug/net8.0 up to repo root
         var dir = AppDomain.CurrentDomain.BaseDirectory;
         while (dir != null && !File.Exists(Path.Combine(dir, "CLAUDE.md")))
         {

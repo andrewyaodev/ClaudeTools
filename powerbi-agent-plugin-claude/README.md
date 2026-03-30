@@ -10,7 +10,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 ## Prerequisites
 
-- .NET 6 SDK or later
+- .NET 8 SDK or later
 - A Power BI project in PBIP format (Developer Mode enabled in Power BI Desktop)
 
 ## Usage
